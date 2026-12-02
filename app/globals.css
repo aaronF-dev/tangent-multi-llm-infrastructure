@@ -1,0 +1,511 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.145 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+  --primary: oklch(0.205 0 0);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.97 0 0);
+  --secondary-foreground: oklch(0.205 0 0);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.556 0 0);
+  --accent: oklch(0.97 0 0);
+  --accent-foreground: oklch(0.205 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(0.577 0.245 27.325);
+  --border: oklch(0.922 0 0);
+  --input: oklch(0.922 0 0);
+  --ring: oklch(0.708 0 0);
+  --chart-1: oklch(0.646 0.222 41.116);
+  --chart-2: oklch(0.6 0.118 184.704);
+  --chart-3: oklch(0.398 0.07 227.392);
+  --chart-4: oklch(0.828 0.189 84.429);
+  --chart-5: oklch(0.769 0.188 70.08);
+  --radius: 0.625rem;
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar-primary: oklch(0.205 0 0);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.97 0 0);
+  --sidebar-accent-foreground: oklch(0.205 0 0);
+  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-ring: oklch(0.708 0 0);
+}
+
+.dark {
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.145 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.145 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.985 0 0);
+  --primary-foreground: oklch(0.205 0 0);
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --accent: oklch(0.269 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.396 0.141 25.723);
+  --destructive-foreground: oklch(0.637 0.237 25.331);
+  --border: oklch(0.269 0 0);
+  --input: oklch(0.269 0 0);
+  --ring: oklch(0.439 0 0);
+  --chart-1: oklch(0.488 0.243 264.376);
+  --chart-2: oklch(0.696 0.17 162.48);
+  --chart-3: oklch(0.769 0.188 70.08);
+  --chart-4: oklch(0.627 0.265 303.9);
+  --chart-5: oklch(0.645 0.246 16.439);
+  --sidebar: oklch(0.205 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.269 0 0);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(0.269 0 0);
+  --sidebar-ring: oklch(0.439 0 0);
+}
+
+@theme inline {
+  /* optional: --font-sans, --font-serif, --font-mono if they are applied in the layout.tsx */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  --font-sans: "Syne", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  /* Swiss Kinetic color palette */
+  --color-gallery-white: #fafafa;
+  --color-onyx: #1a1a1a;
+  --color-safety-orange: #ff6b35;
+  --color-light-gray: #e8e8e8;
+  --color-dark-gray: #333333;
+  --color-mid-gray: #999999;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+* {
+  @apply cursor-auto;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 120px;
+}
+
+body {
+  @apply bg-gallery-white text-onyx;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Removed Swiss Kinetic inverted mask cursor styling - now using default cursor */
+/* .cursor-mask {
+  position: fixed;
+  width: 60px;
+  height: 60px;
+  border: 2px solid var(--color-onyx);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  mix-blend-mode: screen;
+  background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.3) 0%, transparent 60%);
+  backdrop-filter: blur(0.5px);
+}
+
+.cursor-mask.over-dark {
+  border-color: var(--color-gallery-white);
+  mix-blend-mode: multiply;
+  background: radial-gradient(circle at 30% 30%, rgba(0, 0, 0, 0.2) 0%, transparent 60%);
+} */
+
+/* Smooth scroll with momentum */
+::-webkit-scrollbar {
+  width: 12px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-gallery-white);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-onyx);
+  border-radius: 6px;
+  transition: background 0.3s ease;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-safety-orange);
+}
+
+/* Grid foundation */
+.grid-frame {
+  @apply fixed inset-0 pointer-events-none;
+  z-index: 1;
+}
+
+.grid-frame::before {
+  content: "";
+  @apply absolute inset-0;
+  background-image: linear-gradient(
+      0deg,
+      transparent 24%,
+      rgba(255, 107, 53, 0.03) 25%,
+      rgba(255, 107, 53, 0.03) 26%,
+      transparent 27%,
+      transparent 74%,
+      rgba(255, 107, 53, 0.03) 75%,
+      rgba(255, 107, 53, 0.03) 76%,
+      transparent 77%,
+      transparent
+    ),
+    linear-gradient(
+      90deg,
+      transparent 24%,
+      rgba(255, 107, 53, 0.03) 25%,
+      rgba(255, 107, 53, 0.03) 26%,
+      transparent 27%,
+      transparent 74%,
+      rgba(255, 107, 53, 0.03) 75%,
+      rgba(255, 107, 53, 0.03) 76%,
+      transparent 77%,
+      transparent
+    );
+  background-size: 50px 50px;
+  pointer-events: none;
+}
+
+/* Four corner frame */
+.corner-frame {
+  @apply fixed inset-0;
+  z-index: 100;
+  pointer-events: none;
+}
+
+.corner-logo {
+  @apply fixed top-8 left-8 z-50 pointer-events-auto;
+  font-size: 2rem;
+  font-weight: 900;
+  letter-spacing: -2px;
+  font-family: var(--font-sans);
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.corner-logo:hover {
+  color: var(--color-safety-orange);
+  transform: scale(1.05);
+}
+
+.corner-menu {
+  @apply fixed top-8 right-8 z-50 pointer-events-auto;
+  cursor: pointer;
+  font-size: 1.5rem;
+  font-weight: bold;
+  transition: all 0.3s ease;
+  padding: 8px 12px;
+  background: none;
+  border: none;
+  font-family: var(--font-sans);
+}
+
+.corner-menu:hover {
+  color: var(--color-safety-orange);
+  transform: rotate(90deg);
+}
+
+.corner-contact {
+  @apply fixed bottom-8 left-8 z-50 pointer-events-auto;
+  font-size: 0.875rem;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-weight: 500;
+  display: block;
+  text-decoration: none;
+}
+
+.corner-contact:hover {
+  color: var(--color-safety-orange);
+  letter-spacing: 1px;
+}
+
+.corner-copyright {
+  @apply fixed bottom-8 right-8 z-50 pointer-events-auto;
+  font-size: 0.75rem;
+  color: var(--color-mid-gray);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  letter-spacing: 0.5px;
+}
+
+.corner-copyright:hover {
+  color: var(--color-onyx);
+  letter-spacing: 1px;
+}
+
+/* Typography - Grotesk style massive sizes */
+h1 {
+  @apply text-7xl font-black leading-tight;
+  letter-spacing: -1px;
+  font-family: var(--font-sans);
+  font-weight: 900;
+}
+
+h2 {
+  @apply text-5xl font-bold leading-tight;
+  letter-spacing: -0.5px;
+  font-family: var(--font-sans);
+}
+
+h3 {
+  @apply text-3xl font-bold;
+  font-family: var(--font-sans);
+}
+
+p {
+  @apply text-lg leading-relaxed;
+  color: var(--color-dark-gray);
+  font-family: var(--font-sans);
+}
+
+small,
+.text-sm {
+  font-size: 0.875rem;
+  font-family: var(--font-sans);
+}
+
+/* Hover effects and transitions */
+a,
+button {
+  @apply transition-all duration-300;
+}
+
+a:hover,
+button:hover {
+  color: var(--color-safety-orange);
+}
+
+/* Primary button - Safety Orange on hover */
+.btn-primary {
+  @apply px-8 py-3 bg-onyx text-gallery-white rounded-full font-bold text-sm tracking-wide;
+  border: 2px solid var(--color-onyx);
+  transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  font-family: var(--font-sans);
+}
+
+.btn-primary:hover {
+  @apply bg-gallery-white text-onyx;
+  border-color: var(--color-safety-orange);
+  box-shadow: 0 0 0 3px rgba(255, 107, 53, 0.1);
+  transform: scale(1.02);
+}
+
+.btn-primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Secondary button */
+.btn-secondary {
+  @apply px-8 py-3 bg-transparent text-onyx rounded-full font-bold text-sm tracking-wide;
+  border: 2px solid var(--color-onyx);
+  transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  font-family: var(--font-sans);
+}
+
+.btn-secondary:hover {
+  @apply text-safety-orange;
+  border-color: var(--color-safety-orange);
+  transform: translate(-2px, -2px);
+  box-shadow: 2px 2px 0 rgba(255, 107, 53, 0.2);
+}
+
+/* Parallax and smooth scrolling */
+.parallax-slow {
+  @apply transform transition-transform duration-300;
+  will-change: transform;
+}
+
+.section {
+  @apply min-h-screen flex items-center justify-center;
+  padding: 120px 40px;
+  position: relative;
+  z-index: 10;
+}
+
+/* Input fields with focus states */
+input,
+textarea,
+select {
+  @apply bg-light-gray text-onyx px-6 py-4 rounded-lg border-2 border-light-gray font-mono text-sm;
+  transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  font-family: var(--font-mono);
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  @apply outline-none border-onyx bg-gallery-white;
+  box-shadow: 0 0 0 3px rgba(255, 107, 53, 0.1), inset 0 0 0 1px rgba(255, 107, 53, 0.2);
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--color-dark-gray);
+  opacity: 0.5;
+}
+
+/* Cards and containers */
+.card {
+  @apply border-2 border-onyx rounded-lg p-6 bg-gallery-white;
+  transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.card:hover {
+  border-color: var(--color-safety-orange);
+  box-shadow: 0 8px 24px rgba(255, 107, 53, 0.1);
+  transform: translateY(-4px);
+}
+
+/* Status indicators */
+.status-active {
+  @apply text-safety-orange;
+}
+
+.status-inactive {
+  @apply text-mid-gray;
+}
+
+/* Menu transitions */
+nav {
+  @apply transition-all duration-300;
+}
+
+/* Grid layout for playground */
+.playground-grid {
+  @apply grid grid-cols-2 gap-8;
+}
+
+@media (max-width: 768px) {
+  .playground-grid {
+    @apply grid-cols-1;
+  }
+
+  h1 {
+    @apply text-4xl;
+  }
+
+  h2 {
+    @apply text-3xl;
+  }
+
+  .corner-logo,
+  .corner-menu,
+  .corner-contact,
+  .corner-copyright {
+    font-size: 0.875rem;
+  }
+}
+
+/* Smooth animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.animate-slide-in-left {
+  animation: slideInLeft 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+/* Gallery white background override */
+.bg-gallery-white {
+  background-color: var(--color-gallery-white);
+}
+
+.text-onyx {
+  color: var(--color-onyx);
+}
+
+.text-safety-orange {
+  color: var(--color-safety-orange);
+}
+
+.border-onyx {
+  border-color: var(--color-onyx);
+}
+
+.border-safety-orange {
+  border-color: var(--color-safety-orange);
+}

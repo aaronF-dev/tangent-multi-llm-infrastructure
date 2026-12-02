@@ -1,0 +1,108 @@
+{
+  "info": {
+    "name": "Tangent API Playground - Full Collection",
+    "description": "Complete API testing for Tangent backend",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. Connect Request",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": ["if (pm.response.code === 200) {", "  pm.environment.set('connection_status', 'pending');", "}"]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json", "type": "text" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"proxyKey\": \"{{proxyKey}}\",\n  \"clientAppId\": \"tangent\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/connect-request",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "connect-request"]
+        }
+      }
+    },
+    {
+      "name": "2. Check Connection Status",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/connection-status?proxyKey={{proxyKey}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "connection-status"],
+          "query": [{ "key": "proxyKey", "value": "{{proxyKey}}" }]
+        }
+      }
+    },
+    {
+      "name": "3. Accept Connection",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{firebaseToken}}", "type": "text" },
+          { "key": "Content-Type", "value": "application/json", "type": "text" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"proxyKey\": \"{{proxyKey}}\",\n  \"action\": \"accept\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/accept-connection",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "accept-connection"]
+        }
+      }
+    },
+    {
+      "name": "4. Execute - Groq LLM",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "x-tangent-proxy-key", "value": "{{proxyKey}}", "type": "text" },
+          { "key": "Content-Type", "value": "application/json", "type": "text" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"provider\": \"groq\",\n  \"modelId\": \"mixtral-8x7b-32768\",\n  \"nodeType\": \"llm\",\n  \"payload\": {\n    \"messages\": [{\"role\": \"user\", \"content\": \"What is 2+2?\"}],\n    \"max_tokens\": 100\n  }\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/execute",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "execute"]
+        }
+      }
+    },
+    {
+      "name": "5. Execute - Image Generation",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "x-tangent-proxy-key", "value": "{{proxyKey}}", "type": "text" },
+          { "key": "Content-Type", "value": "application/json", "type": "text" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"provider\": \"subscribe\",\n  \"modelId\": \"black-forest-labs/flux-schnell\",\n  \"nodeType\": \"image\",\n  \"payload\": {\n    \"prompt\": \"A cinematic poster of a space explorer in a futuristic suit\",\n    \"num_outputs\": 1,\n    \"image_size\": \"1024x1024\"\n  }\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/execute",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "execute"]
+        }
+      }
+    }
+  ],
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:3000", "type": "string" },
+    { "key": "proxyKey", "value": "tpkg_your_key_here", "type": "string" },
+    { "key": "firebaseToken", "value": "your_firebase_id_token", "type": "string" }
+  ]
+}
